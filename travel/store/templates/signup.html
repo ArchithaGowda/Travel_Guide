@@ -1,0 +1,107 @@
+{% extends 'base.html'%}
+{% load static%}
+{%block content%}
+<!DOCTYPE html>
+<html lang="en">
+  {%load static%}
+<head>
+	<title>Signup</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSS -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+<!-- Default theme -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+	<link rel="stylesheet" type="text/css" href="{% static 'css/login/util.css'%}">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/login/main.css'%}">
+<!--===============================================================================================-->
+
+</head>
+<body>
+	<section id="signuppage">
+	<div class="limiter">
+		<div class="container-login100">
+			<div class="wrap-login100">
+				<div class="login100-pic js-tilt" data-tilt>
+					<img src="{% static 'images/img-01.png'%}" alt="IMG">
+				</div>
+				<form class="login100-form validate-form" action="/signup" method="POST">
+                    {% csrf_token %}
+				
+					{% if error%}
+					<div role="alert" style="color: #ba3939;background: #ffe0e0;border: 1px solid #a33a3a;margin-bottom: 60px; text-align: center;">
+						{{error}}
+					</div>
+					{% endif %}
+
+					<span class="login100-form-title" style="margin-top: -50px;">
+						Member Signup 
+					</span>
+                   
+                    <div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
+						<input class="input100" type="text" placeholder="First Name" name="firstname" id="" value="{{values.first_name}}" >
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-envelope" aria-hidden="true"></i>
+						</span>
+					</div>
+                    <div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
+						<input class="input100" type="text" placeholder="Last Name" name="lastname" id="" value="{{values.last_name}}">
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-envelope" aria-hidden="true"></i>
+						</span>
+					</div>
+					<div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
+						<input class="input100" type="text" placeholder="Phone Number" name="phone" id="" value="{{values.phone}}">
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-envelope" aria-hidden="true"></i>
+						</span>
+					</div>
+                    <div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
+						<input class="input100" type="text" placeholder="Email" name="email" id="" value="{{values.email}}" >
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-envelope" aria-hidden="true"></i>
+						</span>
+					</div>
+
+					<div class="wrap-input100 validate-input" data-validate = "Password is required">
+						<input class="input100" type="password" name="password" placeholder="Password" id="">
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-lock" aria-hidden="true"></i>
+						</span>
+					</div>
+					
+                    <div class="container-login100-form-btn" style="margin-bottom: 100px;">
+                        <input class="login100-form-btn" type="submit" value="Create An Account ">
+                    </div>
+                
+				</form>
+			</div>
+		</div>
+	</div>
+</section>	
+<!--===============================================================================================-->	
+	<script src="{% static 'vendor/jquery/jquery-3.2.1.min.js'%}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/bootstrap/js/popper.js'%}"></script>
+	<script src="{% static 'vendor/bootstrap/js/bootstrap.min.js'%}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/select2/select2.min.js'%}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/tilt/tilt.jquery.min.js'%}"></script>
+	<script >
+		$('.js-tilt').tilt({
+			scale: 1.1
+		})
+		</script>
+	
+<!--===============================================================================================-->
+	<script src="{% static 'js/main.js'%}"></script>
+
+</body>
+</html>
+{%endblock%}

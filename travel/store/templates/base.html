@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  {%load static%}
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+
+  <title>Travel Guide</title>
+
+  <style>
+    nav{
+      background-color: white;
+    }
+    .one-edge-shadow {
+              box-shadow: 0 8px 2px -5px rgb(246, 245, 245);
+}
+.display-8{
+  font-weight: 200;
+  font-size: 30px;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- navbar -->
+
+  <nav class="one-edge-shadow 
+  sticky-top navbar 
+  navbar-expand-lg
+   navbar-light bg-white">
+    <a class="navbar-brand" href="/">
+      <a href="#" class="logo" >
+      <img style="width: 290px; height:50px" src="{% static 'images/logo-blue.png'%}" alt="Tourly logo">
+    </a></a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto" style="margin-left:60px ;">
+        <li class="nav-item active">
+          <a style="font-size: 20px; " class="nav-link" href="/store"> <span class="sr-only">(current)</span></a>
+        </li>
+        <li>
+          <a style="font-size: 20px;margin-right: 20px; margin-left: 50px;" href="/store/#home" class="nav-link" data-nav-link>Home</a>
+        </li>
+
+        <li>
+          <a style="font-size: 20px;margin-right: 20px" href="/store/#destination" class="nav-link" data-nav-link>Destination</a>
+        </li>
+
+        <li>
+          <a style="font-size: 20px;margin-right: 20px" href="/store/#package" class="nav-link" data-nav-link>Packages</a>
+        </li>
+
+        <li>
+          <a style="font-size: 20px;margin-right: 20px" href="/store/#gallery" class="nav-link" data-nav-link>Gallery</a>
+        </li>
+
+        <li>
+          <a style="font-size: 20px;margin-right: 20px" href="/store/#contact" class="nav-link" data-nav-link>Contact us</a>
+        </li>
+
+      </ul>
+
+      <ul class=" navbar-nav my-2 my-lg-0">
+       
+        {% if request.session.customer %}
+        <li style="margin-right: 20px;">
+          <a style="width: 100px;height: 35px;padding-inline-start: 20px;padding-bottom: 35px;margin-top: 10px;margin-bottom: 10px;" class="btn btn-primary" href="/cart">Cart 
+            <span class="badge badge-info">{{request.session.cart.keys|length}}</span>
+            <span class="sr-only">(current)</span></a>
+        </li>
+        <li style="margin-right: 20px;">
+          <a style="width: 100px;height: 35px;padding-inline-start: 20px;padding-bottom: 35px;margin-top: 10px;margin-bottom: 10px;" class="btn btn-primary" href="/orders">Orders<span class="sr-only">(current)</span></a>
+        </li>
+        <li style="margin-right: 20px;">
+          <a style="width: 100px;height: 20px;padding-inline-start: 20px;padding-bottom: 35px;margin-top: 10px;margin-bottom: 10px;" class="btn btn-primary" href="/logout">Logout<span class="sr-only">(current)</span></a>
+        </li>
+        {% else %}
+       
+        <li style="margin-right: 20px;">
+          <a style="width: 100px;height: 35px;padding-inline-start: 20px;padding-bottom: 35px;margin-top: 10px;margin-bottom: 10px;" class="btn btn-primary" href="/signup">Signup<span class="sr-only">(current)</span></a>
+        </li>
+        <li style="margin-right: 20px;">
+          <a style="width: 100px;height: 35px;padding-inline-start: 20px;padding-bottom: 35px;margin-top: 10px;margin-bottom: 10px;" class="btn btn-primary" href="/login">Login<span class="sr-only">(current)</span></a>
+        </li>
+        {% endif %}
+
+
+
+      </ul>
+
+
+    </div>
+  </nav>
+
+
+    {% block content %}{% endblock %}
+    <footer class="footer">
+
+      <div class="footer-top">
+        <div class="container">
+  
+          <div class="footer-brand">
+  
+            <a href="#" class="logo">
+              <img src="{% static 'images/logo.svg'%}" alt="Tourly logo">
+            </a>
+  
+            <p class="footer-text">
+              Urna ratione ante harum provident, eleifend, vulputate molestiae proin fringilla, praesentium magna conubia
+              at
+              perferendis, pretium, aenean aut ultrices.
+            </p>
+  
+          </div>
+  
+          <div class="footer-contact">
+  
+            <h4 class="contact-title">Contact Us</h4>
+  
+            <p class="contact-text">
+              Feel free to contact and reach us !!
+            </p>
+  
+            <ul>
+  
+              <li class="contact-item">
+                <ion-icon name="call-outline"></ion-icon>
+  
+                <a href="tel:+01123456790" class="contact-link">+91 7899134869</a>
+              </li>
+  
+              <li class="contact-item">
+                <ion-icon name="mail-outline"></ion-icon>
+  
+                <a href="mailto:info.tourly.com" class="contact-link">info.travelguide.com</a>
+              </li>
+  
+              <li class="contact-item">
+                <ion-icon name="location-outline"></ion-icon>
+  
+                <address>Vivekanada nagar ,Bangarpet</address>
+              </li>
+  
+            </ul>
+  
+          </div>
+  
+          <div class="footer-form">
+  
+            <p class="form-text">
+              Subscribe our newsletter for more update & news !!
+            </p>
+  
+            <form action="" class="form-wrapper">
+              <input type="email" name="email" class="input-field" placeholder="Enter Your Email" required>
+  
+              <button type="submit" class="btn btn-secondary">Subscribe</button>
+            </form>
+  
+          </div>
+  
+        </div>
+      </div>
+  
+      <div class="footer-bottom">
+        <div class="container">
+  
+          <p class="copyright">
+            &copy; 2022 <a href="">Shilpa</a>. All rights reserved
+          </p>
+  
+          <ul class="footer-bottom-list">
+  
+            <li>
+              <a href="#" class="footer-bottom-link">Privacy Policy</a>
+            </li>
+  
+            <li>
+              <a href="#" class="footer-bottom-link">Term & Condition</a>
+            </li>
+  
+            <li>
+              <a href="#" class="footer-bottom-link">FAQ</a>
+            </li>
+  
+          </ul>
+  
+        </div>
+      </div>
+  
+    </footer>
+  
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
+
